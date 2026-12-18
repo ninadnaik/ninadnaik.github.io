@@ -1,5 +1,5 @@
 ---
-title: "Macro: Cheap intelligence, cheap money"
+title: "Macro: Cheap Intelligence, Cheap Money"
 slug: "cheap-intelligence-cheap-money"
 date: 2026-12-18
 tags: ["Macro", "Economics", "AI", "Stablecoins", "Investing"]
