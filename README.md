@@ -74,7 +74,9 @@ personal_website/
 │       ├── 03_Intelligence-is-compression/index.md
 │       ├── 04_abstractions/index.md
 │       ├── dd_llms-io-layer/index.md          # + .svg diagrams
-│       └── macro_trust-regimes/index.md
+│       ├── macro_trust-regimes/index.md
+│       ├── macro_cheap-intelligence-cheap-money/   # index.md + .png diagram
+│       └── macro_where-the-ai-dividend-goes/       # index.md + .png diagram
 ├── themes/PaperMod/       # submodule — do not edit directly
 ├── layouts/
 │   └── partials/
@@ -119,14 +121,39 @@ description: "One- to two-sentence summary shown in listings and meta tags."
 ---
 ```
 
+### Titles, headings and dates
+
+- **Title Case, with the category label** for categorized posts, e.g.
+  `Macro: Cheap Intelligence, Cheap Money`.
+- **Don't repeat the title as a `#` heading in the body.** The theme already renders
+  `title` at the top of the page, so a body `#` heading shows it twice. Start the body
+  with the opening text; use `##` for sections.
+- **Same-day posts need a time.** Posts are listed newest first by `date`. Two posts
+  with the same bare date may list in the wrong order; give the later one a time,
+  e.g. `date: 2026-12-18T12:00:00-05:00`.
+
 ### Checklist
 
 1. Create `content/posts/<prefix>_<short-name>/index.md`.
 2. Add the frontmatter above; pick a concise kebab-case `slug`.
-3. Drop any diagrams (`.svg`/images) in the same folder; reference them relatively.
-4. Preview: `hugo server -D`.
-5. Sanity-build: `hugo --gc` (catches frontmatter/markdown errors).
-6. `git add` the post folder, commit (`Publish <Title>`), `git push` → live in ~1 min.
+3. Drop any diagrams (`.svg`/images) in the same folder; reference them relatively,
+   e.g. `![Alt text](diagram.png)`. Use images with a **solid background**: a
+   transparent one with dark text is unreadable in dark mode.
+4. If the draft was exported from a doc editor, remove the leftovers: a body title,
+   the date/byline line, `*Diagram: …*` placeholder text, and links to private or
+   draft pages (link to the live `/posts/<slug>/` instead).
+5. Check each diagram agrees with the text next to it (order, labels, title).
+6. Preview: `hugo server -D`.
+7. Sanity-build: `hugo --gc` (catches frontmatter/markdown errors).
+8. `git add` the post folder, commit (`Publish <Title>`), `git push` → live in ~1 min.
+
+### Where posts appear
+
+- **The homepage doesn't list posts.** It's a profile page (`[params.profileMode]` in
+  `hugo.toml`) with Blog and About buttons. Posts are listed at `/posts/`.
+- **Browsers may show a stale page for up to 10 minutes.** GitHub Pages sends
+  `cache-control: max-age=600`, so a browser that loaded `/posts/` before a publish
+  can keep its old copy. A hard refresh (Cmd + Shift + R) shows the new one.
 
 ---
 
@@ -142,12 +169,13 @@ Long-form drafts live in `research/processed/` before being promoted into
 intent: read GitHub Issues (the "inbox"), summarize linked articles/YouTube videos
 via the OpenAI API, and commit Markdown notes into `research/processed/`.
 
-**It does not currently work.** The workflow runs `python scripts/triage_inbox.py`,
+**It does not currently work.** GitHub has **disabled the workflow for inactivity**,
+so it doesn't run on schedule at all. Even if re-enabled, it would fail: the workflow runs `python scripts/triage_inbox.py`,
 but **`scripts/` does not exist in this repo** — so the job fails at that step. The
 dated files in `research/processed/` (e.g. `2025-06-30_*.md`) are outputs from when
 the script existed previously.
 
-To revive it you would need to: restore `scripts/triage_inbox.py`, set the
+To revive it you would need to: re-enable the workflow in the repo's Actions tab, restore `scripts/triage_inbox.py`, set the
 `GH_PAT` and `OPENAI_API_KEY` repository secrets, and (per the source format) file
 research links as GitHub Issues for it to triage.
 
